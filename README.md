@@ -1,60 +1,62 @@
-# AngularSignalForms
+# Angular Signal Forms – Examples
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.3.
+This repository contains examples for working with **Angular Signal Forms** — a modern approach to building reactive forms using Angular's built-in Signals API.
 
-## Development server
+The goal is to demonstrate practical patterns for form handling without relying on `BehaviorSubject` or traditional reactive approaches, keeping the code simple, readable, and fully signal-driven.
 
-To start a local development server, run:
+## Tech Stack
 
-```bash
-ng serve
-```
+- **Angular 21** – Standalone components, Signals
+- **DaisyUI 5** – Component library built on top of Tailwind CSS
+- **Tailwind CSS 4** – Utility-first CSS framework
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting Started
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Install dependencies
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Start the development server
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+Open your browser at `http://localhost:4200/`.
 
-To build the project run:
+### Build for production
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Build artifacts are placed in the `dist/` directory.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Run unit tests
 
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
+## Project Structure
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```
+src/app/
+├── components/
+│   ├── header/       # Navbar with dark mode toggle
+│   └── footer/       # Page footer
+├── pages/
+│   └── home/         # Home page
+├── app.ts            # Root component
+├── app.routes.ts     # Route definitions
+└── app.config.ts     # Application configuration
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Features
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# angular-signal-form-examples
+- Dark mode toggle (header, top right)
+- Routing with `router-outlet`
+- Standalone components throughout
+- Signal-based state management
