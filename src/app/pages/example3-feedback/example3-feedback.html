@@ -1,0 +1,63 @@
+<app-page-with-title title="Example 3 – Feedback Form">
+
+  <form [formRoot]="feedbackForm" class="flex flex-col gap-4 max-w-md">
+
+    <!-- Name -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Your Name</span></div>
+      <input class="input input-bordered w-full" [formField]="feedbackForm.name" placeholder="Jane Doe" />
+      <app-field-errors [showErrors]="validationFailed" [field]="feedbackForm.name()" />
+    </label>
+
+    <!-- Subject -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Subject</span></div>
+      <input class="input input-bordered w-full" [formField]="feedbackForm.subject" placeholder="What is your feedback about?" />
+      <!--
+        Errors include both the built-in `minLength` error AND the
+        `subject_equals_name` error from our validateTree validator,
+        because we pinned that error to `subject` via the `field` property.
+      -->
+      <app-field-errors [showErrors]="validationFailed" [field]="feedbackForm.subject()" />
+    </label>
+
+    <!-- Message -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Message</span></div>
+      <textarea
+        class="textarea textarea-bordered w-full"
+        [formField]="feedbackForm.message"
+        rows="5"
+        placeholder="Your message (min. 20 characters)..."
+      ></textarea>
+      <app-field-errors [showErrors]="validationFailed" [field]="feedbackForm.message()" />
+    </label>
+
+    <div class="flex gap-2 mt-2">
+      <button class="btn btn-primary">Send Feedback</button>
+      <button class="btn btn-ghost" type="button" (click)="reset()">Reset</button>
+    </div>
+
+    @if (submitted) {
+      <div class="alert alert-success">
+        <span>Feedback sent! Check the console for the submitted value.</span>
+      </div>
+    }
+    @if (validationFailed) {
+      <div class="alert alert-error">
+        <span>Please fix all validation errors before submitting.</span>
+      </div>
+    }
+
+    <div class="collapse collapse-arrow border border-base-300 mt-2">
+      <input type="checkbox" />
+      <div class="collapse-title text-sm font-medium">Debug – live form state</div>
+      <div class="collapse-content text-xs">
+        <pre class="overflow-auto">{{ feedback() | json }}</pre>
+        <p class="mt-2">Invalid: <strong>{{ feedbackForm().invalid() }}</strong></p>
+      </div>
+    </div>
+
+  </form>
+
+</app-page-with-title>

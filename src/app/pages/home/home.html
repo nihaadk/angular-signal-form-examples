@@ -1,11 +1,25 @@
-<div class="hero min-h-[60vh]">
-  <div class="hero-content text-center">
-    <div class="max-w-md">
-      <h1 class="text-5xl font-bold">Welcome</h1>
-      <p class="py-6 text-base-content/70">
-        Angular Signal Forms – a modern Angular application built with Signals and DaisyUI.
+<div class="hero min-h-[25vh] mb-8">
+  <div class="hero-content text-center px-4">
+    <div class="max-w-lg">
+      <h1 class="text-3xl sm:text-5xl font-bold">Angular Signal Forms</h1>
+      <p class="py-4 text-base-content/70 text-sm sm:text-base">
+        Practical examples for Angular Signal Forms. Click a card to open the example.
       </p>
-      <button class="btn btn-primary">Get started</button>
     </div>
   </div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-1 xl:grid-cols-1 gap-4 max-w-4xl w-full mx-auto px-4">
+  @for (example of examples; track example.route; let i = $index) {
+    <div
+      class="card shadow-md cursor-pointer transition-transform hover:scale-[1.02] hover:shadow-lg"
+      [class]="i % 2 === 0 ? 'bg-primary text-primary-content' : 'bg-secondary text-secondary-content'"
+      (click)="open(example.route)"
+    >
+      <div class="card-body">
+        <h2 class="card-title text-base">{{ example.title }}</h2>
+        <p class="text-sm opacity-80">{{ example.description }}</p>
+      </div>
+    </div>
+  }
 </div>

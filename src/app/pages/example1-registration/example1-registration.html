@@ -1,0 +1,65 @@
+<app-page-with-title title="Example 1 – User Registration">
+
+  <form [formRoot]="registrationForm" class="flex flex-col gap-4 max-w-md">
+
+    <!-- First Name -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">First Name</span></div>
+      <input class="input input-bordered w-full" [formField]="registrationForm.firstName" placeholder="Jane" />
+      <!--
+        FieldErrorsComponent receives the current FieldState by calling the
+        field signal: `registrationForm.firstName()`.
+        It reactively renders one error line per ValidationError.
+      -->
+      <app-field-errors [showErrors]="validationFailed" [field]="registrationForm.firstName()" />
+    </label>
+
+    <!-- Last Name -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Last Name</span></div>
+      <input class="input input-bordered w-full" [formField]="registrationForm.lastName" placeholder="Doe" />
+      <app-field-errors [showErrors]="validationFailed" [field]="registrationForm.lastName()" />
+    </label>
+
+    <!-- Email -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Email</span></div>
+      <input class="input input-bordered w-full" [formField]="registrationForm.email" type="email" placeholder="jane@example.com" />
+      <app-field-errors [showErrors]="validationFailed" [field]="registrationForm.email()" />
+    </label>
+
+    <!-- Password -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Password</span></div>
+      <input class="input input-bordered w-full" [formField]="registrationForm.password" type="password" placeholder="Min. 8 characters" />
+      <app-field-errors [showErrors]="validationFailed" [field]="registrationForm.password()" />
+    </label>
+
+    <div class="flex gap-2 mt-2">
+      <button class="btn btn-primary">Register</button>
+      <button class="btn btn-ghost" type="button" (click)="reset()">Reset</button>
+    </div>
+
+    @if (submitted) {
+      <div class="alert alert-success">
+        <span>Registration successful! Check the console for the submitted value.</span>
+      </div>
+    }
+    @if (validationFailed) {
+      <div class="alert alert-error">
+        <span>Please fix all validation errors before submitting.</span>
+      </div>
+    }
+
+    <div class="collapse collapse-arrow border border-base-300 mt-2">
+      <input type="checkbox" />
+      <div class="collapse-title text-sm font-medium">Debug – live form state</div>
+      <div class="collapse-content text-xs">
+        <pre class="overflow-auto">{{ user() | json }}</pre>
+        <p class="mt-2">Invalid: <strong>{{ registrationForm().invalid() }}</strong> | Dirty: <strong>{{ registrationForm().dirty() }}</strong></p>
+      </div>
+    </div>
+
+  </form>
+
+</app-page-with-title>

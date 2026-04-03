@@ -1,0 +1,14 @@
+<!--
+  Errors are only rendered when `showErrors` is true (after a failed submit).
+  Once visible, they update reactively on every keystroke because `field().errors()`
+  is a signal – the user sees live feedback as they correct their input.
+-->
+@if (showErrors()) {
+  @for (err of field().errors(); track err.kind) {
+    <div class="label">
+      <span class="label-text-alt text-error">
+        {{ err.message ?? err.kind }}
+      </span>
+    </div>
+  }
+}

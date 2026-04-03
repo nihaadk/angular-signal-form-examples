@@ -1,0 +1,95 @@
+<app-page-with-title title="Example 7 – Async Validators">
+
+  <p class="text-base-content/60 text-sm mb-4 max-w-md">
+    Try typing <strong>admin</strong>, <strong>john</strong>, or <strong>jane</strong> as the username –
+    they are "taken" on the simulated server (1.5 s delay).
+  </p>
+
+  <form [formRoot]="profileForm" class="flex flex-col gap-4 max-w-md">
+
+    <!-- Username with async validation indicator -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Username</span></div>
+      <div class="relative">
+        <input
+          class="input input-bordered w-full pr-10"
+          [formField]="profileForm.username"
+          placeholder="Pick a unique username"
+        />
+        <!--
+          Show a spinner while the async validator is pending.
+          `pending()` is true from the moment the sync validators pass until
+          the rxResource resolves.
+        -->
+        @if (profileForm.username().pending()) {
+          <span class="loading loading-spinner loading-sm absolute right-3 top-3 text-primary"></span>
+        }
+        <!--
+          Show a checkmark when the field is valid (and not pending).
+          `valid()` is true only when there are no errors AND no pending validators.
+        -->
+        @if (profileForm.username().valid()) {
+          <span class="absolute right-3 top-3 text-success text-lg">✓</span>
+        }
+      </div>
+      <app-field-errors [showErrors]="validationFailed" [field]="profileForm.username()" />
+    </label>
+
+    <!-- Display Name -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Display Name</span></div>
+      <input class="input input-bordered w-full" [formField]="profileForm.displayName" placeholder="Jane Doe" />
+      <app-field-errors [showErrors]="validationFailed" [field]="profileForm.displayName()" />
+    </label>
+
+    <!-- Bio (optional) -->
+    <label class="form-control w-full">
+      <div class="label">
+        <span class="label-text">Bio</span>
+        <span class="label-text-alt text-base-content/50">optional – min. 10 characters</span>
+      </div>
+      <textarea
+        class="textarea textarea-bordered w-full"
+        [formField]="profileForm.bio"
+        rows="3"
+        placeholder="Tell us about yourself..."
+      ></textarea>
+      <app-field-errors [showErrors]="validationFailed" [field]="profileForm.bio()" />
+    </label>
+
+    <div class="flex gap-2 mt-2">
+      <!--
+        FormRoot blocks submission while `pending()` is true.
+        The button is not manually disabled – Signal Forms handle this.
+      -->
+      <button class="btn btn-primary">Save Profile</button>
+      <button class="btn btn-ghost" type="button" (click)="reset()">Reset</button>
+    </div>
+
+    @if (submitted) {
+      <div class="alert alert-success">
+        <span>Profile saved! Check the console for the value.</span>
+      </div>
+    }
+    @if (validationFailed) {
+      <div class="alert alert-error">
+        <span>Please fix all validation errors before submitting.</span>
+      </div>
+    }
+
+    <div class="collapse collapse-arrow border border-base-300 mt-2">
+      <input type="checkbox" />
+      <div class="collapse-title text-sm font-medium">Debug – live form state</div>
+      <div class="collapse-content text-xs">
+        <pre class="overflow-auto">{{ profile() | json }}</pre>
+        <p class="mt-2">
+          Invalid: <strong>{{ profileForm().invalid() }}</strong> |
+          Pending: <strong>{{ profileForm.username().pending() }}</strong> |
+          Valid: <strong>{{ profileForm.username().valid() }}</strong>
+        </p>
+      </div>
+    </div>
+
+  </form>
+
+</app-page-with-title>

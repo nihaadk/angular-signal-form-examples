@@ -1,0 +1,73 @@
+<app-page-with-title title="Example 6 – Custom Form Controls">
+
+  <form [formRoot]="reviewForm" class="flex flex-col gap-4 max-w-md">
+
+    <!-- Reviewer Name -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Your Name</span></div>
+      <input class="input input-bordered w-full" [formField]="reviewForm.reviewerName" placeholder="Jane Doe" />
+      <app-field-errors [showErrors]="validationFailed" [field]="reviewForm.reviewerName()" />
+    </label>
+
+    <!-- Review Title -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Review Title</span></div>
+      <input class="input input-bordered w-full" [formField]="reviewForm.title" placeholder="Great product!" />
+      <app-field-errors [showErrors]="validationFailed" [field]="reviewForm.title()" />
+    </label>
+
+    <!-- Star Rating – Custom Form Control -->
+    <div class="form-control">
+      <div class="label"><span class="label-text">Rating</span></div>
+      <!--
+        `[formField]` works on <app-star-rating> exactly like on a native <input>
+        because StarRatingComponent implements FormValueControl<number>.
+        FormField automatically:
+          - writes the current `reviewForm.rating` value into `StarRatingComponent.value`
+          - reads changes from `StarRatingComponent.value` and updates the FieldTree
+          - feeds `errors`, `disabled`, and `invalid` into the component inputs
+        No click handler or (change) binding needed in this template.
+      -->
+      <app-star-rating [formField]="reviewForm.rating" />
+    </div>
+
+    <!-- Comment -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Comment</span></div>
+      <textarea
+        class="textarea textarea-bordered w-full"
+        [formField]="reviewForm.comment"
+        rows="4"
+        placeholder="Share your experience... (min. 10 characters)"
+      ></textarea>
+      <app-field-errors [showErrors]="validationFailed" [field]="reviewForm.comment()" />
+    </label>
+
+    <div class="flex gap-2 mt-2">
+      <button class="btn btn-primary">Submit Review</button>
+      <button class="btn btn-ghost" type="button" (click)="reset()">Reset</button>
+    </div>
+
+    @if (submitted) {
+      <div class="alert alert-success">
+        <span>Review submitted! Check the console for the value.</span>
+      </div>
+    }
+    @if (validationFailed) {
+      <div class="alert alert-error">
+        <span>Please fix all validation errors before submitting.</span>
+      </div>
+    }
+
+    <div class="collapse collapse-arrow border border-base-300 mt-2">
+      <input type="checkbox" />
+      <div class="collapse-title text-sm font-medium">Debug – live form state</div>
+      <div class="collapse-content text-xs">
+        <pre class="overflow-auto">{{ review() | json }}</pre>
+        <p class="mt-2">Invalid: <strong>{{ reviewForm().invalid() }}</strong></p>
+      </div>
+    </div>
+
+  </form>
+
+</app-page-with-title>

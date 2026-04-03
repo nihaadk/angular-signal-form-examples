@@ -1,0 +1,79 @@
+<app-page-with-title title="Example 2 – Appointment Booking">
+
+  <form [formRoot]="appointmentForm" class="flex flex-col gap-4 max-w-md">
+
+    <!-- Name -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Your Name</span></div>
+      <input class="input input-bordered w-full" [formField]="appointmentForm.name" placeholder="Jane Doe" />
+      <app-field-errors [showErrors]="validationFailed" [field]="appointmentForm.name()" />
+    </label>
+
+    <!-- Date -->
+    <label class="form-control w-full">
+      <div class="label"><span class="label-text">Preferred Date</span></div>
+      <input class="input input-bordered w-full" [formField]="appointmentForm.date" type="datetime-local" />
+      <app-field-errors [showErrors]="validationFailed" [field]="appointmentForm.date()" />
+    </label>
+
+    <!-- Notes (optional) -->
+    <label class="form-control w-full">
+      <div class="label">
+        <span class="label-text">Notes</span>
+        <span class="label-text-alt text-base-content/50">optional</span>
+      </div>
+      <textarea class="textarea textarea-bordered w-full" [formField]="appointmentForm.notes" placeholder="Any additional information..."></textarea>
+    </label>
+
+    <!-- Urgent toggle -->
+    <div class="form-control">
+      <label class="label cursor-pointer justify-start gap-4">
+        <input class="checkbox checkbox-warning" [formField]="appointmentForm.urgent" type="checkbox" />
+        <span class="label-text">Mark as urgent</span>
+      </label>
+    </div>
+
+    <!-- Urgent Reason – only shown when urgent is true -->
+    @if (!appointmentForm.urgentReason().disabled()) {
+      <label class="form-control w-full">
+        <div class="label"><span class="label-text">Reason for Urgency</span></div>
+        <textarea
+          class="textarea textarea-bordered textarea-warning w-full"
+          [formField]="appointmentForm.urgentReason"
+          placeholder="Describe why this is urgent (min. 10 characters)..."
+        ></textarea>
+        <app-field-errors [showErrors]="validationFailed" [field]="appointmentForm.urgentReason()" />
+      </label>
+    }
+
+    <div class="flex gap-2 mt-2">
+      <button class="btn btn-primary">Book Appointment</button>
+      <button class="btn btn-ghost" type="button" (click)="reset()">Reset</button>
+    </div>
+
+    @if (submitted) {
+      <div class="alert alert-success">
+        <span>Appointment booked! Check the console for details.</span>
+      </div>
+    }
+    @if (validationFailed) {
+      <div class="alert alert-error">
+        <span>Please fix all validation errors before submitting.</span>
+      </div>
+    }
+
+    <div class="collapse collapse-arrow border border-base-300 mt-2">
+      <input type="checkbox" />
+      <div class="collapse-title text-sm font-medium">Debug – live form state</div>
+      <div class="collapse-content text-xs">
+        <pre class="overflow-auto">{{ appointment() | json }}</pre>
+        <p class="mt-2">
+          Invalid: <strong>{{ appointmentForm().invalid() }}</strong> |
+          urgentReason disabled: <strong>{{ appointmentForm.urgentReason().disabled() }}</strong>
+        </p>
+      </div>
+    </div>
+
+  </form>
+
+</app-page-with-title>

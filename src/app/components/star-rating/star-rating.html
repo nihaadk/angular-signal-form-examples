@@ -1,0 +1,26 @@
+<!--
+  Custom star-rating control that integrates with [formField] via the
+  FormValueControl<number> contract.
+  The parent does NOT need to handle click events – FormField syncs `value`
+  automatically with the Signal Form's FieldTree.
+-->
+<div class="flex gap-1" [class.opacity-50]="disabled()" [class.cursor-not-allowed]="disabled()">
+  @for (star of stars; track star) {
+    <button
+      type="button"
+      class="btn btn-ghost btn-sm px-1 text-2xl transition-transform hover:scale-110"
+      [class.text-warning]="star <= value()"
+      [class.text-base-300]="star > value()"
+      [class.cursor-not-allowed]="disabled()"
+      (click)="rate(star)"
+      [attr.aria-label]="'Rate ' + star + ' out of 5'"
+    >★</button>
+  }
+</div>
+
+<!-- Show validation errors when the field is invalid -->
+@for (err of errors(); track err.kind) {
+  <div class="label">
+    <span class="label-text-alt text-error">{{ err.message ?? err.kind }}</span>
+  </div>
+}

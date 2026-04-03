@@ -1,0 +1,96 @@
+<app-page-with-title title="Example 4 – Nested Forms">
+
+  <form [formRoot]="personForm" class="flex flex-col gap-4 max-w-md">
+
+    <!-- Personal details -->
+    <fieldset class="fieldset bg-base-200 border border-base-300 rounded-box p-4">
+      <legend class="fieldset-legend">Personal Details</legend>
+
+      <label class="form-control w-full">
+        <div class="label"><span class="label-text">First Name</span></div>
+        <input class="input input-bordered w-full" [formField]="personForm.firstName" placeholder="Jane" />
+        <app-field-errors [showErrors]="validationFailed" [field]="personForm.firstName()" />
+      </label>
+
+      <label class="form-control w-full mt-2">
+        <div class="label"><span class="label-text">Last Name</span></div>
+        <input class="input input-bordered w-full" [formField]="personForm.lastName" placeholder="Doe" />
+        <app-field-errors [showErrors]="validationFailed" [field]="personForm.lastName()" />
+      </label>
+
+      <label class="form-control w-full mt-2">
+        <div class="label"><span class="label-text">Email</span></div>
+        <input class="input input-bordered w-full" [formField]="personForm.email" type="email" placeholder="jane@example.com" />
+        <app-field-errors [showErrors]="validationFailed" [field]="personForm.email()" />
+      </label>
+    </fieldset>
+
+    <!--
+      Nested address section.
+
+      `@let addr = personForm.address` creates a local alias to avoid repeating
+      `personForm.address` throughout the template.
+      `personForm.address` is itself a FieldTree<Address> – navigating into it
+      is identical to accessing top-level fields.
+
+    -->
+    @let addr = personForm.address;
+
+    <fieldset class="fieldset bg-base-200 border border-base-300 rounded-box p-4">
+      <legend class="fieldset-legend">Address</legend>
+
+      <label class="form-control w-full">
+        <div class="label"><span class="label-text">Street</span></div>
+        <input class="input input-bordered w-full" [formField]="addr.street" placeholder="123 Main St" />
+        <app-field-errors [showErrors]="validationFailed" [field]="addr.street()" />
+      </label>
+
+      <div class="flex flex-col sm:flex-row gap-2 mt-2">
+        <label class="form-control w-full sm:w-1/3">
+          <div class="label"><span class="label-text">ZIP</span></div>
+          <input class="input input-bordered w-full" [formField]="addr.zip" placeholder="12345" />
+          <app-field-errors [showErrors]="validationFailed" [field]="addr.zip()" />
+        </label>
+
+        <label class="form-control w-full sm:flex-1">
+          <div class="label"><span class="label-text">City</span></div>
+          <input class="input input-bordered w-full" [formField]="addr.city" placeholder="Springfield" />
+          <app-field-errors [showErrors]="validationFailed" [field]="addr.city()" />
+        </label>
+      </div>
+
+      <label class="form-control w-full mt-2">
+        <div class="label"><span class="label-text">Country</span></div>
+        <input class="input input-bordered w-full" [formField]="addr.country" placeholder="Austria" />
+        <app-field-errors [showErrors]="validationFailed" [field]="addr.country()" />
+      </label>
+    </fieldset>
+
+    <div class="flex gap-2">
+      <button class="btn btn-primary">Save</button>
+      <button class="btn btn-ghost" type="button" (click)="reset()">Reset</button>
+    </div>
+
+    @if (submitted) {
+      <div class="alert alert-success">
+        <span>Person saved! Check the console for the value.</span>
+      </div>
+    }
+    @if (validationFailed) {
+      <div class="alert alert-error">
+        <span>Please fix all validation errors before submitting.</span>
+      </div>
+    }
+
+    <div class="collapse collapse-arrow border border-base-300">
+      <input type="checkbox" />
+      <div class="collapse-title text-sm font-medium">Debug – live form state</div>
+      <div class="collapse-content text-xs">
+        <pre class="overflow-auto">{{ person() | json }}</pre>
+        <p class="mt-2">Invalid: <strong>{{ personForm().invalid() }}</strong></p>
+      </div>
+    </div>
+
+  </form>
+
+</app-page-with-title>

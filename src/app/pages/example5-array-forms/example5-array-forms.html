@@ -1,0 +1,106 @@
+<app-page-with-title title="Example 5 – Array Forms">
+
+  <form [formRoot]="invoiceForm" class="flex flex-col gap-4 max-w-2xl">
+
+    <!-- Customer -->
+    <label class="form-control w-full max-w-md">
+      <div class="label"><span class="label-text">Customer Name</span></div>
+      <input class="input input-bordered w-full" [formField]="invoiceForm.customerName" placeholder="Acme Corp" />
+      <app-field-errors [showErrors]="validationFailed" [field]="invoiceForm.customerName()" />
+    </label>
+
+    <!-- Line items -->
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-semibold">Line Items</h3>
+        <button class="btn btn-sm btn-outline" type="button" (click)="addItem()">+ Add Item</button>
+      </div>
+
+      <!--
+        Loop over indices (not items directly) so we can access
+        `invoiceForm.items[i]` – the FieldTree for each element.
+
+        `track i` ensures Angular reuses DOM nodes by index, which is
+        important for FormField bindings to stay stable.
+      -->
+      @for (i of indices(); track i) {
+        @let item = invoiceForm.items[i];
+
+        <div class="card bg-base-200 border border-base-300">
+          <div class="card-body p-4 gap-3">
+
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-base-content/70">Item {{ i + 1 }}</span>
+              @if (indices().length > 1) {
+                <button class="btn btn-xs btn-ghost text-error" type="button" (click)="removeItem(i)">Remove</button>
+              }
+            </div>
+
+            <!-- Description -->
+            <label class="form-control w-full">
+              <div class="label"><span class="label-text text-xs">Description</span></div>
+              <input class="input input-bordered input-sm w-full" [formField]="item.description" placeholder="Service or product..." />
+              <app-field-errors [showErrors]="validationFailed" [field]="item.description()" />
+            </label>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <!-- Quantity -->
+              <label class="form-control w-full sm:w-1/3">
+                <div class="label"><span class="label-text text-xs">Qty</span></div>
+                <!--
+                  type="number" is required when binding numeric fields –
+                  Signal Forms respects HTML semantics for type safety.
+                -->
+                <input class="input input-bordered input-sm w-full" [formField]="item.quantity" type="number" />
+                <app-field-errors [showErrors]="validationFailed" [field]="item.quantity()" />
+              </label>
+
+              <!-- Unit Price -->
+              <label class="form-control w-full sm:flex-1">
+                <div class="label"><span class="label-text text-xs">Unit Price (€)</span></div>
+                <input class="input input-bordered input-sm w-full" [formField]="item.unitPrice" type="number" step="0.01" />
+                <app-field-errors [showErrors]="validationFailed" [field]="item.unitPrice()" />
+              </label>
+            </div>
+
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Reactive total – computed from the signal, updates on every keystroke -->
+    <div class="flex justify-start sm:justify-end">
+      <div class="stat bg-base-200 rounded-box">
+        <div class="stat-title">Total</div>
+        <div class="stat-value text-primary">€ {{ total() | number: '1.2-2' }}</div>
+      </div>
+    </div>
+
+    <div class="flex gap-2">
+      <button class="btn btn-primary">Save Invoice</button>
+      <button class="btn btn-ghost" type="button" (click)="reset()">Reset</button>
+    </div>
+
+    @if (submitted) {
+      <div class="alert alert-success">
+        <span>Invoice saved! Check the console for the value.</span>
+      </div>
+    }
+    @if (validationFailed) {
+      <div class="alert alert-error">
+        <span>Please fix all validation errors before submitting.</span>
+      </div>
+    }
+
+    <div class="collapse collapse-arrow border border-base-300">
+      <input type="checkbox" />
+      <div class="collapse-title text-sm font-medium">Debug – live form state</div>
+      <div class="collapse-content text-xs">
+        <pre class="overflow-auto">{{ invoice() | json }}</pre>
+        <p class="mt-2">Invalid: <strong>{{ invoiceForm().invalid() }}</strong></p>
+      </div>
+    </div>
+
+  </form>
+
+</app-page-with-title>
